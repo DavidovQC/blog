@@ -13,12 +13,12 @@ tikzjax: true
 {% include figure.liquid loading="eager" path="assets/img/eml_calculator_2.png" class="img-fluid rounded z-depth-1" %}
 
 <div class="caption">
-    A Render of the eml two button calculator.
+    A render of the eml two button calculator.
 </div>
 
 A while back I finished this calculator. And I thought I should actually upload the parts list and all of the files in case anybody wants to build it. That's what this blog post is for! 
 
-I also want to address one small update: actually, two buttons DO in fact suffice - I made the error of believing you'll need an "enter" button, but that isn't so, to see this consider the calculator I gave in the previous blog post:
+I also want to address one small update: actually, two buttons DO in fact suffice - I made the error of believing you'll need an "enter" button, but that isn't so, to see this consider the calculation I gave in the previous blog post:
 
 
 $$eml(eml(1,eml(eml(1,1),1)),eml(eml(eml(1,eml(eml(1,eml(1,eml(eml(1,1),1))),1)),eml(1,1)),1)) = 2$$
