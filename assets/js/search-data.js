@@ -23,7 +23,18 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/Resume/";
           },
-        },{id: "post-two-buttons-suffice-the-best-or-worst-calculator-eml-calculator",
+        },{id: "post-one-bit-of-indeterminism",
+        
+          title: "One Bit of Indeterminism",
+        
+        description: "",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/one-bit-of-indeterminism/";
+          
+        },
+      },{id: "post-two-buttons-suffice-the-best-or-worst-calculator-eml-calculator",
         
           title: "Two Buttons Suffice - The Best (or Worst?) Calculator - Eml Calculator",
         
