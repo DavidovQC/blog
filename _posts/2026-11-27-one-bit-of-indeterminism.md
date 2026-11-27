@@ -46,7 +46,7 @@ $$x(t) = \pm \frac{g^2 t^4 }{4}$$
 
 This translates as follows: the instant after the ball is released from rest, it must either slide down the _left_ or _right_ ramp, and it cannot stay at the apex. The set up is totally symmetric, and there is no way to apriori determine which side the ball will decide to roll down.  In other words, we have distilled a single "bit" of indeterminacy!  Newton's laws of motion are insufficient to totally constrain the system, and, what's more, there are no "natural" extensions we could make to the list of 3 laws. Even if we could accept the introduction of some laws of sinistrality, they could never be applied because the observer on one side of the system would make a different prediction to an observer on the other side of the system.
 
-If you don't want just a binary decision, you can take the union of any number of such ramps of the form $y = C - \sqrt{x}$ and contatinate them at their apex in 3D space. If $d$ is the number of decisions your particle can make, contatinate them at an angle of $\frac{180}{d}$. The example of $d=3$ is given below.
+If you don't want just a binary decision, you can take the union of any number of such ramps of the form $y = C - \sqrt{x}$ and concatenate them at their apex in 3D space. If $d$ is the number of decisions your particle can make, concatenate them at an angle of $\frac{360}{d}$. The example of $d=3$ is given below.
 
 
 

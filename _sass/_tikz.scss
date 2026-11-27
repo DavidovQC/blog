@@ -16,6 +16,22 @@
   justify-content: center;
   margin: 1.5rem 0;
 
+  // Shrink figures to fit narrow screens. TikZJax sets fixed pt sizes with inline
+  // styles (hence !important); the SVG's viewBox keeps the aspect ratio when scaled.
+  > div {
+    max-width: 100%;
+    height: auto !important;
+  }
+  .page {
+    height: auto !important;
+  }
+  svg {
+    position: static !important;
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
   svg [stroke="#0076df"] {
     stroke: var(--global-theme-color);
   }
