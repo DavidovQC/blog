@@ -15,9 +15,10 @@ const progressBar = $("#progress");
  * To account for this, a minimal delay was introduced before computing the
  * values.
  */
-window.onload = function () {
+// addEventListener (not window.onload =) so we don't clobber other load handlers, e.g. TikZJax's.
+window.addEventListener("load", function () {
   setTimeout(progressBarSetup, 50);
-};
+});
 /*
  * We set up the bar according to the browser.
  * If the browser supports the progress element we use that.

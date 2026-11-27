@@ -1,0 +1,35 @@
+/*******************************************************************************
+ * Theme-aware TikZJax figures
+ *
+ * TikZJax bakes colors into the SVG as literal attributes, e.g.
+ * <g stroke="#0076df" fill="#0076df">. Wrap a figure in
+ * <div class="tikz-themed"> and draw with these two placeholder colors:
+ *
+ *   \definecolor{themeColor}{HTML}{0076DF}  -> site theme color (blue dark / red light)
+ *   \definecolor{fgColor}{HTML}{FFFFFE}     -> white in dark mode, black in light mode
+ ******************************************************************************/
+
+.tikz-themed {
+  --tikz-fg-color: #{$black-color};
+
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+
+  svg [stroke="#0076df"] {
+    stroke: var(--global-theme-color);
+  }
+  svg [fill="#0076df"] {
+    fill: var(--global-theme-color);
+  }
+  svg [stroke="#fffffe"] {
+    stroke: var(--tikz-fg-color);
+  }
+  svg [fill="#fffffe"] {
+    fill: var(--tikz-fg-color);
+  }
+}
+
+html[data-theme="dark"] .tikz-themed {
+  --tikz-fg-color: #{$white-color};
+}
