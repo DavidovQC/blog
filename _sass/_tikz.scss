@@ -7,10 +7,16 @@
  *
  *   \definecolor{themeColor}{HTML}{0076DF}  -> site theme color (blue dark / red light)
  *   \definecolor{fgColor}{HTML}{FFFFFE}     -> white in dark mode, black in light mode
+ *   \definecolor{surfColor}{HTML}{010203}   -> opaque surface fill, faintly theme-tinted
+ *   \definecolor{solidColor}{HTML}{020304}  -> opaque fill, black in dark mode, white in light mode
+ *
+ * purgecss.config.js safelists these rules: the SVGs only exist after TikZJax
+ * runs in the browser, so PurgeCSS would otherwise strip them on deploy.
  ******************************************************************************/
 
 .tikz-themed {
   --tikz-fg-color: #{$black-color};
+  --tikz-solid-color: #{$white-color};
 
   display: flex;
   justify-content: center;
@@ -44,8 +50,17 @@
   svg [fill="#fffffe"] {
     fill: var(--tikz-fg-color);
   }
+  // surfColor (#010203): opaque fill for 3D surfaces, a faint tint of the theme color
+  svg [fill="#010203"] {
+    fill: color-mix(in srgb, var(--global-theme-color) 12%, var(--global-bg-color));
+  }
+  // solidColor (#020304): opaque fill opposite to fgColor — black in dark mode, white in light mode
+  svg [fill="#020304"] {
+    fill: var(--tikz-solid-color);
+  }
 }
 
 html[data-theme="dark"] .tikz-themed {
   --tikz-fg-color: #{$white-color};
+  --tikz-solid-color: #{$black-color};
 }

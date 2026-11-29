@@ -10,7 +10,7 @@ giscus_comments: true
 tikzjax: true
 ---
 
-When I took my first introduction to physics class in high school, I came away with the impression that all physical systems that can be described in classical dynamics were fully determined, and it was only when we zoomed into the microscopic world that "quantum weirdness" introduced indeterminacy. Well that happens not to be true! I recently discovered a very simple example of a non-determinisic system, I'll present it in this blog post, but for full details you should read my upcoming paper, which I will post when it's completed. 
+When I took my first introduction to physics class in high school, I came away with the impression that all physical systems that can be described in classical dynamics were fully determined, and it was only when we zoomed into the microscopic world that "quantum weirdness" introduced indeterminacy. Well that happens not to be true! I recently discovered a very simple example of a non-determinisic system, I'll present it in this blog post, but for full details you should read my upcoming paper.
 
 Consider the following curve:
 
@@ -40,14 +40,13 @@ And place a ball of unit mass at the top. It will look something like this:
 </script>
 </div>
 
-Applying Newton's laws of motion, we see that there are actually two possible equations of motion:
+Here, $C$ is the apex of the curve and is just an arbitrary positive constant. Applying Newton's laws, we can derive that there are actually two possible equations of motion at $x \approx 0$
 
 $$x(t) = \pm \frac{g^2 t^4 }{4}$$
 
-This translates as follows: the instant after the ball is released from rest, it must either slide down the _left_ or _right_ ramp, and it cannot stay at the apex. The set up is totally symmetric, and there is no way to apriori determine which side the ball will decide to roll down.  In other words, we have distilled a single "bit" of indeterminacy!  Newton's laws of motion are insufficient to totally constrain the system, and, what's more, there are no "natural" extensions we could make to the list of 3 laws. Even if we could accept the introduction of some laws of sinistrality, they could never be applied because the observer on one side of the system would make a different prediction to an observer on the other side of the system.
+Where $g$ is the force of gravity and $t$ is the time. I will spare you the technical details of this derivation. All that's important is that the result translates as follows: the instant after the ball is released from rest, it must either slide down the _left_ or _right_ ramp, and it cannot stay at the apex. The set up is totally symmetric, and there is no way to apriori determine which side the ball will decide to roll down.  In other words, we have distilled a single "bit" of indeterminacy!  Newton's laws of motion are insufficient to totally constrain the system, and, what's more, there are no "natural" extensions we could make to the list of 3 laws. Even if we could accept the introduction of some laws of sinistrality, they could never be applied because the observer on one side of the system would make a different prediction to an observer on the other side of the system.
 
-If you don't want just a binary decision, you can take the union of any number of such ramps of the form $y = C - \sqrt{x}$ and concatenate them at their apex in 3D space. If $d$ is the number of decisions your particle can make, concatenate them at an angle of $\frac{360}{d}$. The example of $d=3$ is given below.
-
+We can take this one step further by extruding this curve $360^\circ$ along the z-axis. The result is a needle like curve, and there are as many choices for the ball to roll down as there are points on a circle, in more technical terms this is $\aleph_1$ many bits of indeterminism.
 
 
 
@@ -60,6 +59,7 @@ If you don't want just a binary decision, you can take the union of any number o
 % Placeholder colors, swapped for theme colors by _sass/_tikz.scss
 \definecolor{themeColor}{HTML}{0076DF}
 \definecolor{fgColor}{HTML}{FFFFFE}
+\definecolor{surfColor}{HTML}{010203}
 % Grid on the ground plane (z = 0); 5.3 isn't a multiple of 1.2, so the edges stay ragged
 \foreach \g in {-4.8,-3.6,...,4.8} {
 \draw[themeColor, thin] (\g,-\planeR,0) -- (\g,\planeR,0);
@@ -67,12 +67,28 @@ If you don't want just a binary decision, you can take the union of any number o
 }
 \draw[<->, fgColor] (-\planeR,0,0) -- (\planeR,0,0);
 \draw[<->, fgColor] (0,-\planeR,0) -- (0,\planeR,0);
-\draw[->, fgColor] (0,0,0) -- (0,0,\zAxisScale);
-% Three branches z = C - sqrt(r), 120 degrees apart, meeting at the apex (0,0,C)
-\foreach \a in {-15,105,225} {
-\draw[fgColor, dashed, very thin] (0,0,0) -- ({4*cos(\a)},{4*sin(\a)},0);
-\draw[fgColor, domain=0:2, samples=100, variable=\u] plot ({\u*\u*cos(\a)}, {\u*\u*sin(\a)}, {3.2 - 1.6*\u});
+% Solid of revolution: the curve z = 3.2 - 1.6 sqrt(r) spun about the z-axis.
+% Mesh: 24 wedges of 15 degrees, 10 rings evenly spaced in height (u = sqrt r).
+% Opaque patches are painted back to front so the near side hides the far side:
+% wedges go from the back (135 deg) towards the viewer (-45 deg); in the back half
+% each wedge is painted outer ring first, in the front half inner ring first.
+\foreach \i in {0,...,11} {
+\foreach \s in {1,-1} {
+\pgfmathsetmacro{\ta}{135+\s*\i*15}
+\pgfmathsetmacro{\tb}{135+\s*(\i+1)*15}
+\foreach \j in {0,...,9} {
+\pgfmathtruncatemacro{\k}{\i<6 ? 9-\j : \j}
+\pgfmathsetmacro{\ua}{\k*0.2}
+\pgfmathsetmacro{\ub}{(\k+1)*0.2}
+\filldraw[fgColor, fill=surfColor, very thin, line join=round]
+({\ua*\ua*cos(\ta)},{\ua*\ua*sin(\ta)},{3.2-1.6*\ua}) --
+({\ub*\ub*cos(\ta)},{\ub*\ub*sin(\ta)},{3.2-1.6*\ub}) --
+({\ub*\ub*cos(\tb)},{\ub*\ub*sin(\tb)},{3.2-1.6*\ub}) --
+({\ua*\ua*cos(\tb)},{\ua*\ua*sin(\tb)},{3.2-1.6*\ua}) -- cycle;
 }
+}
+}
+\draw[->, fgColor] (0,0,3.2) -- (0,0,\zAxisScale);
 \filldraw[fgColor] ([yshift=\ballR cm]0,0,3.2) circle (\ballR cm);
 \end{tikzpicture}
 </script>
@@ -80,11 +96,11 @@ If you don't want just a binary decision, you can take the union of any number o
 
 
 
-
-
 Can you get 3 bits by putting them in series? Not quite. With one bit, you have one of two options, left or right, $L$ or $R$, say.If you set a ball off from atop the apex, it could end up going left, then right, then left again, then right again, and so on, so that in theory you will have infinitely many bits, the string you get has the potential to be infinite:
 
 $$LRLRLRLRLRLR...$$
+
+We can't say that this is $\aleph_0$ many bits of indeterminism though, because it is also possible that the ball decides to roll to the left, and the resulting string woud just be an anti-climactic $LL$.
 
 
 
@@ -113,4 +129,6 @@ $$LRLRLRLRLRLR...$$
 </script>
 </div>
 
-There is indeed a way to get a system with the desired arbitrary number of bits, however. But because this blog post is so long, and because I would like you to read my paper, I'll have to end it here.
+
+
+There is indeed a way to get a system with the desired arbitrary number of bits, however. To get a finite number of bits of indeterminism is actually rather simple, but getting $\aleph_0$ many requires a bit of thought. Because this blog post is so long, and because I would like you to read my paper, I'll have to end it here, but feel free to try to come up with a solution!
