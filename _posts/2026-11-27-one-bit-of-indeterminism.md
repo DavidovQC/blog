@@ -46,7 +46,7 @@ $$x(t) = \pm \frac{g^2 t^4 }{4}$$
 
 Where $g$ is the force of gravity and $t$ is the time. I will spare you the technical details of this derivation. All that's important is that the result translates as follows: the instant after the ball is released from rest, it must either slide down the _left_ or _right_ ramp, and it cannot stay at the apex. The set up is totally symmetric, and there is no way to apriori determine which side the ball will decide to roll down.  In other words, we have distilled a single "bit" of indeterminacy!  Newton's laws of motion are insufficient to totally constrain the system, and, what's more, there are no "natural" extensions we could make to the list of 3 laws. Even if we could accept the introduction of some laws of sinistrality, they could never be applied because the observer on one side of the system would make a different prediction to an observer on the other side of the system.
 
-We can take this one step further by extruding this curve $360^\circ$ along the z-axis. The result is a needle like curve, and there are as many choices for the ball to roll down as there are points on a circle, in more technical terms this is $\aleph_1$ many bits of indeterminism.
+We can take this one step further by extruding this curve $360^\circ$ along the z-axis. The result is a needle like curve, and there are as many choices for the ball to roll down as there are points on a circle. This represents $\aleph_1$ many distinct choices.
 
 
 
@@ -96,7 +96,9 @@ We can take this one step further by extruding this curve $360^\circ$ along the 
 
 
 
-Can you get 3 bits by putting them in series? Not quite. With one bit, you have one of two options, left or right, $L$ or $R$, say.If you set a ball off from atop the apex, it could end up going left, then right, then left again, then right again, and so on, so that in theory you will have infinitely many bits, the string you get has the potential to be infinite:
+Can you offer $3$ distinct choices, or $4$ or any finite number $n$? I have yet to figure that one out.
+
+What happens when you put them in series like in the picture below? Does that count as a finite number of choices? Not quite. With one bit, you have one of two options, left or right, $L$ or $R$, say. If you set a ball off from atop the apex, it _could_ end up going left, then right, then left again, then right again, and so on, so that in theory you will have infinitely many bits, the string you get has the potential to be infinite:
 
 $$LRLRLRLRLRLR...$$
 
