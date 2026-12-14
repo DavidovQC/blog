@@ -104,7 +104,7 @@ $$LRLRLRLRLRLR...$$
 
 We can't say that this is $\aleph_0$ many bits of indeterminism though, because it is also possible that the ball decides to roll to the left, and the resulting string woud just be an anti-climactic $LL$.
 
-
+<!-- 
 
 <div class="tikz-themed">
 <script type="text/tikz">
@@ -129,7 +129,7 @@ We can't say that this is $\aleph_0$ many bits of indeterminism though, because 
 \filldraw[fgColor] (0,{3.2+\ballR}) circle (\ballR);
 \end{tikzpicture}
 </script>
-</div>
+</div> -->
 
 
 
