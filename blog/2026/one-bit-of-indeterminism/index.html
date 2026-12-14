@@ -57,28 +57,7 @@
 \draw[->, fgColor] (0,0,3.2) -- (0,0,\zAxisScale);
 \filldraw[fgColor] ([yshift=\ballR cm]0,0,3.2) circle (\ballR cm);
 \end{tikzpicture}
-</script> </div> <p>Can you offer $3$ distinct choices, or $4$ or any finite number $n$? I have yet to figure that one out.</p> <p>What happens when you put them in series like in the picture below? Does that count as a finite number of choices? Not quite. With one bit, you have one of two options, left or right, $L$ or $R$, say. If you set a ball off from atop the apex, it <em>could</em> end up going left, then right, then left again, then right again, and so on, so that in theory you will have infinitely many bits, the string you get has the potential to be infinite:</p> \[LRLRLRLRLRLR...\] <p>We can’t say that this is $\aleph_0$ many bits of indeterminism though, because it is also possible that the ball decides to roll to the left, and the resulting string woud just be an anti-climactic $LL$.</p> <div class="tikz-themed"> <script type="text/tikz">
-\begin{tikzpicture}[scale=.8]
-\def\xAxisScale{13.7}
-\def\yAxisScale{4.3}
-\def\gridStep{1.2}
-\def\ballR{0.15}
-% Placeholder colors, swapped for theme colors by _sass/_tikz.scss
-\definecolor{themeColor}{HTML}{0076DF}
-\definecolor{fgColor}{HTML}{FFFFFE}
-% \useasboundingbox rather than \clip: a second \clip would reuse the first figure's clip-path ID and get cropped to it
-\useasboundingbox (-\xAxisScale - .1,0 - .1) rectangle (\xAxisScale+.1, \yAxisScale + .1);
-\draw[themeColor, thin, step=\gridStep] (-\xAxisScale,0) grid (\xAxisScale,\yAxisScale);
-\draw[<->, fgColor] (-\xAxisScale, 0) -- (\xAxisScale,0);
-\draw[->, fgColor] (0,0) -- (0,\yAxisScale);
-% Three copies of the hill, centered at -8, 0, 8, joined at their ends (y = 0)
-\foreach \c in {-8,0,8} {
-\draw[fgColor, domain=0:2, samples=100, variable=\u] plot ({\c+\u*\u}, {3.2 - 1.6*\u});
-\draw[fgColor, domain=0:2, samples=100, variable=\u] plot ({\c-\u*\u}, {3.2 - 1.6*\u});
-}
-\filldraw[fgColor] (0,{3.2+\ballR}) circle (\ballR);
-\end{tikzpicture}
-</script> </div> <p>There is indeed a way to get a system with the desired arbitrary number of bits, however. To get a finite number of bits of indeterminism is actually rather simple, but getting $\aleph_0$ many requires a bit of thought. Because this blog post is so long, and because I would like you to read my paper, I’ll have to end it here, but feel free to try to come up with a solution!</p> </div> </article> <br> <hr> <br> <ul class="list-disc pl-8"></ul> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2026/eml-calculator-two-buttons-suffice/">Two Buttons Suffice - The Best (or Worst?) Calculator - Eml Calculator</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2026/eml-calculator/">The eml Calculator (or, "The Two Button Calculator")</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2025/gradated-multiplication/">Gradated Multiplication</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2025/one-plus-one-plus-one/">1+1+1+... (part 1)</a> </li> <div id="giscus_thread" style="max-width: 930px; margin: 0 auto;"> <br> <script>
+</script> </div> <p>Can you offer $3$ distinct choices, or $4$ or any finite number $n$? I have yet to figure that one out.</p> <p>What happens when you put them in series like in the picture below? Does that count as a finite number of choices? Not quite. With one bit, you have one of two options, left or right, $L$ or $R$, say. If you set a ball off from atop the apex, it <em>could</em> end up going left, then right, then left again, then right again, and so on, so that in theory you will have infinitely many bits, the string you get has the potential to be infinite:</p> \[LRLRLRLRLRLR...\] <p>We can’t say that this is $\aleph_0$ many bits of indeterminism though, because it is also possible that the ball decides to roll to the left, and the resulting string woud just be an anti-climactic $LL$.</p> <p>There is indeed a way to get a system with the desired arbitrary number of bits, however. To get a finite number of bits of indeterminism is actually rather simple, but getting $\aleph_0$ many requires a bit of thought. Because this blog post is so long, and because I would like you to read my paper, I’ll have to end it here, but feel free to try to come up with a solution!</p> </div> </article> <br> <hr> <br> <ul class="list-disc pl-8"></ul> <h2 class="text-3xl font-semibold mb-4 mt-12">Enjoy Reading This Article?</h2> <p class="mb-2">Here are some more articles you might like to read next:</p> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2026/eml-calculator-two-buttons-suffice/">Two Buttons Suffice - The Best (or Worst?) Calculator - Eml Calculator</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2026/eml-calculator/">The eml Calculator (or, "The Two Button Calculator")</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2025/gradated-multiplication/">Gradated Multiplication</a> </li> <li class="my-2"> <a class="text-pink-700 underline font-semibold hover:text-pink-800" href="/blog/2025/one-plus-one-plus-one/">1+1+1+... (part 1)</a> </li> <div id="giscus_thread" style="max-width: 930px; margin: 0 auto;"> <br> <script>
       let giscusTheme = determineComputedTheme();
       let giscusAttributes = {
         src: 'https://giscus.app/client.js',
